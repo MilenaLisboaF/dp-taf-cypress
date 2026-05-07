@@ -6,7 +6,11 @@ const {
 const {
   createEsbuildPlugin,
 } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
+
+//  ESSENCIAL PRA EVITAR CONFLITO
 const cypressOnFix = require("cypress-on-fix");
+
+//  ALLURE CORRETO
 const { allureCypress } = require("allure-cypress/reporter");
 
 module.exports = defineConfig({
@@ -15,8 +19,10 @@ module.exports = defineConfig({
     supportFile: "cypress/support/e2e.js",
 
     async setupNodeEvents(on, config) {
+      // 🔥resolve conflito de eventos
       on = cypressOnFix(on);
 
+      // Cucumber
       await addCucumberPreprocessorPlugin(on, config);
 
       on(
@@ -26,6 +32,7 @@ module.exports = defineConfig({
         })
       );
 
+      //  REGISTRA ALLURE (isso cria as tasks!)
       allureCypress(on, config, {
         resultsDir: "allure-results",
       });
